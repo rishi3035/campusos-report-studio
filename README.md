@@ -48,3 +48,7 @@ The report starts with a cover and linked contents, followed by the summary, pri
 ## Assets
 
 Inter is bundled under the [SIL Open Font License](campusos_reports/OFL.txt). CampusOS artwork and branding are provided for this private project. Keep real reports, uploaded logos, client profiles and credentials out of source control.
+
+## Universal PDF references
+
+[Outline](Universal-Outline.pdf) covers page order and integration. [Template](Universal-Template.pdf) illustrates field locations. The placeholders are visual labels. Use the JSON examples and schema as the actual input contract.
