@@ -1,0 +1,384 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "2.0"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "generator": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "sha256Display": {
+          "type": "string"
+        },
+        "verify": {
+          "type": "string"
+        },
+        "classification": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "generator",
+        "domain",
+        "sha256Display",
+        "verify",
+        "classification",
+        "title",
+        "subtitle"
+      ],
+      "additionalProperties": false
+    },
+    "scan": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "completed": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "generated": {
+          "type": "string"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "totalFindings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "highestSeverity": {
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW",
+            "INFORMATIONAL",
+            "NONE"
+          ]
+        },
+        "criticalHigh": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "target",
+        "completed",
+        "mode",
+        "generated",
+        "score",
+        "maximum",
+        "totalFindings",
+        "highestSeverity",
+        "criticalHigh"
+      ],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "subtitle": {
+          "type": "string"
+        },
+        "perspective": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "enum": [
+                  "Critical",
+                  "High",
+                  "Medium",
+                  "Low",
+                  "Informational"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "interpretation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "level",
+              "count",
+              "interpretation"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "subtitle",
+        "perspective",
+        "severity"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "sinceLastScan": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "description": "Four score statements, then fixed, new, persisting and open status statements."
+        },
+        "retest": {
+          "type": "string"
+        },
+        "previousScore": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "previousCompleted": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sinceLastScan",
+        "retest",
+        "previousScore",
+        "previousCompleted"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW",
+              "INFORMATIONAL"
+            ]
+          },
+          "owasp": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "technical": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "remediation": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "promptLabel": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "ides": {
+            "type": "string"
+          },
+          "example": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "launchNote": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "firstFix": {
+            "type": "string"
+          },
+          "quickWin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "severity",
+          "owasp",
+          "tool",
+          "confidence",
+          "target",
+          "meaning",
+          "impact",
+          "scenario",
+          "technical",
+          "evidence",
+          "remediation",
+          "promptLabel",
+          "prompt",
+          "ides",
+          "example",
+          "launchNote",
+          "priority",
+          "firstFix",
+          "quickWin"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    },
+    "branding": {
+      "type": "object",
+      "properties": {
+        "company": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "product": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "\\S"
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 65
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 78,
+          "pattern": "\\S"
+        },
+        "client": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "\\S",
+          "description": "Always set from the authorized client record. Ignore any saved profile value."
+        },
+        "footer": {
+          "type": "string",
+          "maxLength": 92
+        },
+        "primary": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "secondary": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "style": {
+          "enum": [
+            "Light",
+            "Dark"
+          ]
+        },
+        "logo": {
+          "type": "string",
+          "maxLength": 4300000,
+          "pattern": "^(CampusOS|data:image/(png|jpeg);base64,[A-Za-z0-9+/]+=*)?$"
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 155
+        }
+      },
+      "required": [
+        "company",
+        "product",
+        "website",
+        "title",
+        "client",
+        "footer",
+        "primary",
+        "secondary",
+        "style",
+        "logo",
+        "subtitle"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "source",
+    "scan",
+    "summary",
+    "comparison",
+    "scope",
+    "findings",
+    "branding"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CampusOS security report v2"
+}

@@ -1,0 +1,28 @@
+<svg class="art" viewBox="0 0 794 726" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="wave" x1="0" y1="0" x2=".85" y2=".65"><stop stop-color="var(--p)" stop-opacity="0"/><stop offset=".7" stop-color="var(--p)" stop-opacity=".18"/><stop offset="1" stop-color="var(--p)" stop-opacity=".64"/></linearGradient>
+ <linearGradient id="ribbon" x2=".78" y2=".46"><stop stop-color="var(--p)" stop-opacity=".14"/><stop offset=".6" stop-color="var(--p)" stop-opacity=".6"/><stop offset="1" stop-color="var(--ink)"/></linearGradient>
+ <linearGradient id="glass" x1=".2" y1=".05" x2=".8" y2=".85"><stop stop-color="white" stop-opacity=".98"/><stop offset=".38" stop-color="var(--shine)"/><stop offset=".59" stop-color="var(--p)"/><stop offset=".95" stop-color="var(--deep)"/></linearGradient>
+ <linearGradient id="edge" x2=".9" y2=".4"><stop stop-color="white"/><stop offset=".28" stop-color="var(--shine)"/><stop offset=".58" stop-color="white"/><stop offset=".81" stop-color="var(--p)"/><stop offset="1" stop-color="var(--deep)"/></linearGradient>
+ <linearGradient id="face" x1=".18" y1=".04" x2=".7" y2="1"><stop stop-color="var(--shine)"/><stop offset=".53" stop-color="var(--p)"/><stop offset="1" stop-color="var(--deep)"/></linearGradient>
+ <linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop stop-color="white"/><stop offset=".54" stop-color="white"/><stop offset="1" stop-color="var(--shine)"/></linearGradient>
+ <path id="shape" d="M0 -162 Q7 -162 15 -157 C61 -128 98 -116 126 -111 Q144 -108 144 -89 L144 -41 Q144 103 13 175 Q0 182 -13 175 Q-144 103 -144 -41 L-144 -89 Q-144 -108 -126 -111 C-98 -116 -61 -128 -15 -157 Q-7 -162 0 -162Z"/>
+ <path id="tick" d="M-58 2L-16 43 63 -47"/>
+</defs>
+<path d="M-60 633 C190 540 392 780 600 417 Q728 162 850 122 V745H-60Z" fill="url(#wave)"/>
+<path d="M-60 561 C270 757 478 704 637 465 Q733 314 860 324 V745H-60Z" fill="url(#wave)"/>
+<path d="M-30 600 C266 764 491 592 682 548 Q787 517 864 496 V745H-30Z" fill="url(#ribbon)"/>
+<path d="M-20 656 C260 544 541 851 820 424 V745H-20Z" fill="url(#ribbon)"/>
+<g fill="none" stroke="white" stroke-width="1" opacity=".46">
+<!--CURVES-->
+</g>
+<g transform="translate(629 413) rotate(11) skewY(-5) scale(.889 .917)">
+<use href="#shape" x="14" y="8" fill="url(#edge)" stroke="var(--p)" stroke-width="2"/>
+<use href="#shape" fill="url(#glass)" stroke="white" stroke-width="2"/>
+<use href="#shape" transform="scale(.901)" fill="url(#face)" stroke="white" stroke-width="2"/>
+<path d="M0 -144 Q6 -144 13 -140 Q77 -102 112 -100 Q129 -98 129 -79 V-37 Q129 90 11 157 Q4 161 0 161Z" fill="var(--deep)" opacity=".19"/>
+<path d="M-126 16 Q-129 -12 -129 -76 Q-129 -94 -112 -98 Q-49 -113 -13 -140 Q0 -148 13 -140 Q80 -100 113 -98 Q128 -96 129 -76 Q-40 -49 -126 16" fill="white" opacity=".18"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="30"><use href="#tick" x="4" y="9" stroke="var(--deep)" opacity=".55"/><use href="#tick" x="2" y="5" stroke="var(--shine)"/><use href="#tick" stroke="url(#light)"/></g>
+</g>
+<g fill="var(--p)"><path d="M711 147Q715 181 748 185Q715 189 711 223Q707 189 674 185Q707 181 711 147Z"/><circle cx="654" cy="216" r="5"/><circle cx="753" cy="151" r="6"/></g>
+</svg>

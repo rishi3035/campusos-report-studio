@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+*.egg-info/
+build/
+dist/
+*.pdf
+*.html
+!campusos_reports/shell.html
+*.json
+!examples/*.json
+!campusos_reports/*.schema.json
+local/

@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Report studio</title>
+<style>@@CSS@@</style>
+<style>
+button,input,select{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}
+button{border:1px solid #d5dfea;border-radius:10px;padding:10px 14px;background:white;font-weight:590;font-size:13px}
+button:hover{background:#f1f6fd}button:disabled{opacity:.42;cursor:default}
+button.primary{background:#1265ee;color:white;border-color:#1265ee;padding:12px 21px;font-size:15px}
+button.primary:hover{background:#0055d9}
+header.ui{background:white;display:flex;align-items:center;height:74px;border-bottom:1px solid #dce3ee;padding:0 32px;gap:20px}
+#stock{width:147px;margin-left:-9px}
+header .label{padding-left:20px;border-left:1px solid #dce3ee;letter-spacing:-.6px;font-size:19px;font-weight:660}
+.grow{flex:1}
+#tools{background:white;position:absolute;left:0;top:74px;bottom:0;width:370px;padding:23px 28px;overflow:auto;border-right:1px solid #dce3ee}
+#tools h2{font-size:18px;letter-spacing:-.6px;margin:0 0 14px}
+#tools section+section{border-top:1px solid #dce3ee;padding-top:21px;margin-top:22px}
+#tools label{display:block;font-size:13px;font-weight:560;margin-top:12px}
+#tools input:not([type=file]),#tools select{width:100%;height:39px;margin-top:5px;padding:7px 10px;border:1px solid #ccd6e3;border-radius:9px;font-size:14px;font-weight:430;background:#fff}
+#tools input[type=color]{padding:3px 5px!important;cursor:pointer}
+.hint{color:#52647b;font-size:12.5px;margin:10px 0}
+.flex{display:flex;gap:9px;align-items:center}
+.flex>*{flex:1}
+#message{color:#a22e1d;font-size:13px;max-width:320px}
+#stage{position:absolute;left:370px;right:0;top:74px;bottom:0;overflow:auto}
+nav.ui{display:flex;justify-content:center;align-items:center;gap:9px;padding:13px;position:sticky;top:0;z-index:2;background:#edf1f7f5}
+nav select{background:white;border:1px solid #d5dfea;padding:9px 12px;border-radius:10px;min-width:0;width:300px;font-size:14px}
+#frame{margin:0 auto 30px}
+@media screen{
+ #book{transform-origin:top left;width:794px}
+ .page{box-shadow:0 7px 27px #13284e22}
+ .page:not(.selected){visibility:hidden;position:absolute;top:0;left:0;pointer-events:none}
+ #stage{overflow-x:hidden}
+}
+@media screen and (max-width:810px){
+ header.ui{padding:0 14px;gap:5px;height:63px}header .label,header #reset{display:none}
+ #stock{width:117px}button.primary{font-size:13px;padding:10px}
+ body{display:flex;flex-direction:column}
+ #stage,#tools{position:static;width:100%;height:auto}
+ #stage{order:1}#tools{order:2}nav.ui{padding:9px}
+ #frame{margin-bottom:16px}nav #zoom{display:none}
+}
+</style>
+<header class="ui"><img id="stock" src="data:image/png;base64,@@LOGO@@" alt="CampusOS"><span class="label">Report studio</span><span class="grow"></span><span id="message" role="alert"></span><button id="reset">Reset design</button><button class="primary" id="export">Print / Save PDF</button></header>
+<aside class="ui" id="tools">
+<section><h2>Cover details</h2>
+<div id="fields"></div>
+<label>Cover style<select id="style"><option>Light</option><option>Dark</option></select></label>
+</section>
+<section><h2>Brand identity</h2>
+<div class="flex"><button id="upload">Upload logo</button><button id="remove">Use text</button></div>
+<input type="file" id="logo" accept="image/jpeg,image/png" hidden>
+<p class="hint" id="logoText">PNG or JPEG up to 3 MB. A horizontal logo works best.</p>
+<div class="flex"><label>Primary accent<input id="primary" type="color"></label><label>Secondary tint<input id="secondary" type="color"></label></div>
+<label>Color preset<select id="palette"><option value="">Custom colors</option><option value="#2176ff,#eff6ff">CampusOS Blue</option><option value="#008568,#e6f7f1">Emerald Security</option><option value="#2849ef,#eef1ff">Cobalt Blue</option><option value="#7437d9,#f4efff">Cyber Violet</option><option value="#42566d,#f0f3f6">Slate Enterprise</option><option value="#c3770d,#fff5db">Amber Shield</option></select></label>
+<label>Report footer<input id="footer" maxlength="92"></label>
+</section>
+<section><h2>Branding profile</h2>
+<div class="flex"><button id="save">Save profile</button><button id="load">Load profile</button></div><input type="file" id="profile" accept=".json" hidden>
+<p class="hint">Keep the profile to reuse your design. It includes the logo and custom text. The client field is excluded. Your changes stay in this tab until you save a profile or PDF.</p>
+</section>
+<section><h2>PDF export</h2><p class="hint">Open this file in Chrome or Edge. Select Save as PDF, all pages, A4, no margins and 100% scale. Enable background graphics and turn off browser headers and footers.</p>
+<p class="hint">Only the design is editable. The assessment and timestamps come from the scan.</p></section></aside>
+<main id="stage"><nav class="ui"><button id="prev" aria-label="Previous page">←</button><select id="where" aria-label="Report page"></select><button id="next" aria-label="Next page">→</button><button id="zoom">Fit width</button></nav><div id="frame"><div id="book"></div></div></main>
+<template id="art">@@SVG@@</template>
+<script type="application/json" id="dataset">@@DATA@@</script>
+<script>@@JS@@</script>
+<!-- Inter font license
+@@LICENSE@@
+-->
+</html>

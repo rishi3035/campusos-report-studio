@@ -1,0 +1,12 @@
+{
+  "product": "Northwind Security",
+  "company": "Northwind Security Studio",
+  "website": "northwind.example",
+  "title": "Security Assessment Report",
+  "subtitle": "Assessment results and recommended changes for the client team.",
+  "footer": "Northwind Security Studio",
+  "primary": "#00796b",
+  "secondary": "#e8f7f3",
+  "style": "Dark",
+  "logo": ""
+}

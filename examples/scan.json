@@ -1,0 +1,23 @@
+{
+  "target": "https://training.example",
+  "score": 88,
+  "scan": {
+    "status": "completed",
+    "scan_mode": "public",
+    "completed_at": "2026-02-18T09:30:00Z",
+    "findings": [{
+      "title": "Missing referrer policy",
+      "description": "The demo page does not specify how much referral information a browser should send.",
+      "severity": "low",
+      "tool_source": "Example check",
+      "confidence": "High",
+      "affected_url": "https://training.example",
+      "evidence_summary": "The sample response did not contain a Referrer-Policy header.",
+      "business_impact": "Referral data may vary between browsers.",
+      "technical_details": "The sample relies on browser defaults.",
+      "remediation_steps": ["Set a referral policy that matches the site's privacy requirements.", "Check the response after deployment."]
+    }]
+  },
+  "summary": "This fictional training scan found one low-severity issue.",
+  "scope": ["Pages reviewed: 12", "Authenticated routes: 0", "Coverage: Public pages only"]
+}
